@@ -8,12 +8,19 @@ enum class Gender {
 
 class Student{
     public:
-    Student(std::string name,
-        std::string lastName,
-        std::string adres,
-        int id,
-        std::string pesel,
-        Gender gender);
+        Student(std::string name,
+            std::string lastName,
+            std::string address,
+            int id,
+            std::string pesel,
+            Gender gender);
+        std::string show ()const;
+
     private:
-    Gender g;
+        std::string name_;
+        std::string lastName_;
+        std::string address_;
+        int id_;
+        std::string pesel_;
+        Gender gender_;
 };
