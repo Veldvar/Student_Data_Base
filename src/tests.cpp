@@ -2,7 +2,12 @@
 #include "database.hpp"
 #include "student.hpp"
 
-TEST(CheckStructure, CanAddStudentToDb){
+struct DatabaseTest : ::testing::Test {
+
+  Database db;
+};
+ 
+TEST_F(DatabaseTest, CanAddStudentToDb){
     Student adam{
         "Adam",
         "Kowalski",
@@ -11,14 +16,12 @@ TEST(CheckStructure, CanAddStudentToDb){
         "11223344567", //Pesel
         Gender::Male
     };
-    Database db;
     EXPECT_TRUE(db.add(adam));
     EXPECT_FALSE(db.add(adam));
 
 }
 
-TEST(DisplayDb, DisplayEmpty) {
-  Database db;
+TEST_F(DatabaseTest, DisplayEmpty) {
   auto content = db.show();
   auto expect = "";
 
@@ -26,8 +29,7 @@ TEST(DisplayDb, DisplayEmpty) {
   db.display();
 }
 
-// TEST(DisplayDb, DisplayNonEmpty) {
-//   Database db;
+// TEST(DatabaseTest, DisplayNonEmpty) {
   
   
 //   Student adam {
